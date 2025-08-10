@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import Razorpay from "razorpay";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+// import { setupAuth } from "./replitAuth";
 import { insertRideSchema, insertRatingSchema, insertSosAlertSchema, insertMessageSchema } from "@shared/schema";
 import { z } from "zod";
 
@@ -17,15 +17,23 @@ if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
+  // Auth middleware - temporarily disabled for local development
+  // await setupAuth(app);
+  
+  // Helper function for local development
+  const getMockUserId = () => 'mock-user-id';
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  // Auth routes - authentication temporarily disabled for local development
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      // Mock user for local development
+      const mockUser = {
+        id: 'mock-user-id',
+        email: 'test@example.com',
+        firstName: 'Test',
+        lastName: 'User'
+      };
+      res.json(mockUser);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -33,9 +41,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // User profile routes
-  app.get('/api/user/profile', isAuthenticated, async (req: any, res) => {
+  app.get('/api/user/profile', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getMockUserId();
       const user = await storage.getUser(userId);
       const emergencyContacts = await storage.getUserEmergencyContacts(userId);
       res.json({ ...user, emergencyContacts });
@@ -44,9 +52,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/user/emergency-contacts', isAuthenticated, async (req: any, res) => {
+  app.post('/api/user/emergency-contacts', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getMockUserId();
       const contactData = { ...req.body, userId };
       const contact = await storage.createEmergencyContact(contactData);
       res.json(contact);
@@ -56,7 +64,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Driver routes
-  app.post('/api/driver/register', isAuthenticated, async (req: any, res) => {
+  app.post('/api/driver/register', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const driverData = { ...req.body, userId };
@@ -67,7 +75,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/driver/profile', isAuthenticated, async (req: any, res) => {
+  app.get('/api/driver/profile', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const driver = await storage.getDriverByUserId(userId);
@@ -81,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/driver/location', isAuthenticated, async (req: any, res) => {
+  app.post('/api/driver/location', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { latitude, longitude } = req.body;
@@ -96,7 +104,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/driver/status', isAuthenticated, async (req: any, res) => {
+  app.post('/api/driver/status', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { isOnline } = req.body;
@@ -112,7 +120,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Ride routes
-  app.post('/api/rides', isAuthenticated, async (req: any, res) => {
+  app.post('/api/rides', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const rideData = insertRideSchema.parse({ ...req.body, passengerId: userId });
@@ -126,7 +134,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/rides/:id', isAuthenticated, async (req: any, res) => {
+  app.get('/api/rides/:id', async (req: any, res) => {
     try {
       const ride = await storage.getRide(req.params.id);
       if (!ride) {
@@ -138,7 +146,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/rides/:id/accept', isAuthenticated, async (req: any, res) => {
+  app.post('/api/rides/:id/accept', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const driver = await storage.getDriverByUserId(userId);
@@ -152,7 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/rides/:id/status', isAuthenticated, async (req: any, res) => {
+  app.post('/api/rides/:id/status', async (req: any, res) => {
     try {
       const { status } = req.body;
       await storage.updateRideStatus(req.params.id, status);
@@ -162,7 +170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/rides/user/history', isAuthenticated, async (req: any, res) => {
+  app.get('/api/rides/user/history', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const rides = await storage.getUserRides(userId);
@@ -172,7 +180,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/rides/driver/history', isAuthenticated, async (req: any, res) => {
+  app.get('/api/rides/driver/history', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const driver = await storage.getDriverByUserId(userId);
@@ -187,7 +195,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Nearby drivers route
-  app.get('/api/drivers/nearby', isAuthenticated, async (req: any, res) => {
+  app.get('/api/drivers/nearby', async (req: any, res) => {
     try {
       const { latitude, longitude, radius = 5, vehicleType } = req.query;
       if (!latitude || !longitude) {
@@ -207,7 +215,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Rating routes
-  app.post('/api/rides/:id/ratings', isAuthenticated, async (req: any, res) => {
+  app.post('/api/rides/:id/ratings', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const ratingData = insertRatingSchema.parse({
@@ -226,7 +234,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // SOS routes
-  app.post('/api/sos', isAuthenticated, async (req: any, res) => {
+  app.post('/api/sos', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const alertData = insertSosAlertSchema.parse({
@@ -246,7 +254,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/sos/active', isAuthenticated, async (req: any, res) => {
+  app.get('/api/sos/active', async (req: any, res) => {
     try {
       const alerts = await storage.getActiveSosAlerts();
       res.json(alerts);
@@ -256,7 +264,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Message routes
-  app.post('/api/rides/:id/messages', isAuthenticated, async (req: any, res) => {
+  app.post('/api/rides/:id/messages', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const messageData = insertMessageSchema.parse({
@@ -274,7 +282,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/rides/:id/messages', isAuthenticated, async (req: any, res) => {
+  app.get('/api/rides/:id/messages', async (req: any, res) => {
     try {
       const messages = await storage.getRideMessages(req.params.id);
       res.json(messages);
@@ -286,7 +294,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Razorpay payment routes
   if (razorpay) {
     // Create payment order
-    app.post("/api/create-payment-order", isAuthenticated, async (req: any, res) => {
+    app.post("/api/create-payment-order", async (req: any, res) => {
       try {
         const { amount, currency = "INR", receipt } = req.body;
         const userId = req.user.claims.sub;
@@ -316,7 +324,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
 
     // Verify payment
-    app.post("/api/verify-payment", isAuthenticated, async (req: any, res) => {
+    app.post("/api/verify-payment", async (req: any, res) => {
       try {
         const { 
           razorpay_order_id, 
@@ -359,7 +367,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
 
     // Create refund
-    app.post("/api/create-refund", isAuthenticated, async (req: any, res) => {
+    app.post("/api/create-refund", async (req: any, res) => {
       try {
         const { paymentId, amount, reason } = req.body;
         

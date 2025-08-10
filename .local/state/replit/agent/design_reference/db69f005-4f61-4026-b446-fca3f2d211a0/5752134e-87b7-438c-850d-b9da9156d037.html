@@ -1,0 +1,822 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRide - Women-Only Ride Sharing Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        emergency: '#EF4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-primary text-white rounded-xl p-2">
+                        <i class="fas fa-shield-alt text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">SafeRide</span>
+                    <span class="bg-secondary text-white text-xs px-2 py-1 rounded-full">Women Only</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-primary">Features</a>
+                    <a href="#safety" class="text-gray-600 hover:text-primary">Safety</a>
+                    <a href="#drivers" class="text-gray-600 hover:text-primary">Become a Driver</a>
+                    <a href="#support" class="text-gray-600 hover:text-primary">Support</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Emergency SOS Button -->
+                    <button class="bg-emergency text-white px-4 py-2 rounded-lg font-semibold flex items-center space-x-2 hover:bg-red-600 transition-colors">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>SOS</span>
+                    </button>
+                    
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-indigo-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-award text-accent text-xl"></i>
+                        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm">India's Safest Ride-Sharing Platform</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Safe Rides for <span class="text-accent">Women</span>, by Women
+                    </h1>
+                    
+                    <p class="text-xl mb-8 text-indigo-100 leading-relaxed">
+                        Experience worry-free transportation with our women-only ride-sharing platform. 
+                        Verified female drivers, real-time tracking, and 24/7 emergency support.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <button class="bg-secondary text-white px-8 py-4 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:bg-emerald-600 transition-colors">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Download App</span>
+                        </button>
+                        
+                        <button class="bg-white/10 backdrop-blur text-white px-8 py-4 rounded-lg font-semibold border border-white/20 hover:bg-white/20 transition-colors">
+                            <i class="fas fa-car"></i>
+                            <span class="ml-2">Become a Driver</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Trust Indicators -->
+                    <div class="flex items-center space-x-8 text-indigo-100">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-star text-accent"></i>
+                            <span>4.9/5 Rating</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-users text-accent"></i>
+                            <span>50K+ Women</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-check text-accent"></i>
+                            <span>100% Verified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Hero image showing women using the app safely -->
+                    <!-- A professional woman using a ride-sharing app on her phone with a female driver in the background -->
+                    <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Professional woman using ride-sharing app with female driver" 
+                         class="rounded-2xl shadow-2xl w-full h-auto">
+                    
+                    <!-- Floating UI Elements -->
+                    <div class="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Ride Completed</p>
+                                <p class="text-sm text-gray-600">Driver: Priya S. ⭐ 4.9</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 bg-emergency text-white rounded-xl p-4 shadow-xl">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span class="font-semibold">SOS Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Features Section -->
+    <section id="safety" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Your Safety is Our Priority</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Advanced safety features designed specifically for women's transportation needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- SOS Emergency -->
+                <div class="bg-red-50 rounded-2xl p-6 text-center group hover:shadow-lg transition-shadow">
+                    <div class="bg-emergency w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">SOS Emergency</h3>
+                    <p class="text-gray-600">One-tap emergency alert to family, friends, and local authorities with live location sharing</p>
+                </div>
+                
+                <!-- Verified Drivers -->
+                <div class="bg-green-50 rounded-2xl p-6 text-center group hover:shadow-lg transition-shadow">
+                    <div class="bg-secondary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-check text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Verified Drivers</h3>
+                    <p class="text-gray-600">Background-checked female drivers with document verification and regular safety training</p>
+                </div>
+                
+                <!-- Live Tracking -->
+                <div class="bg-blue-50 rounded-2xl p-6 text-center group hover:shadow-lg transition-shadow">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Live Tracking</h3>
+                    <p class="text-gray-600">Real-time trip tracking shared with emergency contacts throughout the journey</p>
+                </div>
+                
+                <!-- 24/7 Support -->
+                <div class="bg-yellow-50 rounded-2xl p-6 text-center group hover:shadow-lg transition-shadow">
+                    <div class="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-headset text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Round-the-clock customer support with dedicated women safety specialists</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">How SafeRide Works</h2>
+                <p class="text-xl text-gray-600">Simple, safe, and secure rides in just three easy steps</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center group">
+                    <div class="relative mb-8">
+                        <div class="bg-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+                            <span class="text-white text-2xl font-bold">1</span>
+                        </div>
+                        <div class="absolute top-10 left-1/2 transform translate-x-8 hidden lg:block">
+                            <div class="w-32 h-1 bg-primary opacity-30"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Book Your Ride</h3>
+                    <p class="text-gray-600 mb-6">Enter your pickup and destination. View only verified female drivers in your area with ratings and reviews.</p>
+                    
+                    <!-- App interface mockup -->
+                    <div class="bg-white rounded-xl p-4 shadow-lg max-w-sm mx-auto">
+                        <div class="bg-gray-100 rounded-lg p-3 mb-3">
+                            <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                                <span>Current Location</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg p-3 mb-3">
+                            <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                <i class="fas fa-map-pin text-secondary"></i>
+                                <span>Where to?</span>
+                            </div>
+                        </div>
+                        <button class="bg-primary text-white w-full py-2 rounded-lg text-sm font-semibold">
+                            Find Female Drivers
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center group">
+                    <div class="relative mb-8">
+                        <div class="bg-secondary w-20 h-20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+                            <span class="text-white text-2xl font-bold">2</span>
+                        </div>
+                        <div class="absolute top-10 left-1/2 transform translate-x-8 hidden lg:block">
+                            <div class="w-32 h-1 bg-secondary opacity-30"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Get Connected</h3>
+                    <p class="text-gray-600 mb-6">Match with a nearby female driver. View her profile, ratings, and vehicle details before confirming.</p>
+                    
+                    <!-- Driver card mockup -->
+                    <div class="bg-white rounded-xl p-4 shadow-lg max-w-sm mx-auto">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <!-- Professional female driver photo -->
+                            <!-- A smiling professional female driver in business attire with car keys -->
+                            <img src="https://pixabay.com/get/g3e969d36b1858f76c55c7a329f092c27b365c2be22ad929bfebef64e093e9ddf4a42238fdf813f7dbd6beb146bd65b6ef7533f1a205aecb751c14c8c6440eb4f_1280.jpg" 
+                                 alt="Professional female driver" 
+                                 class="w-12 h-12 rounded-full object-cover">
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-900">Priya Sharma</p>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-star text-accent text-xs"></i>
+                                    <span class="text-sm text-gray-600">4.9 (127 rides)</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold text-gray-900">₹120</p>
+                                <p class="text-xs text-gray-600">2 min away</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <i class="fas fa-car text-gray-600 text-xs"></i>
+                            <span class="text-sm text-gray-600">Honda City • KA-01-AB-1234</span>
+                        </div>
+                        <button class="bg-secondary text-white w-full py-2 rounded-lg text-sm font-semibold">
+                            Confirm Ride with Priya
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center group">
+                    <div class="mb-8">
+                        <div class="bg-accent w-20 h-20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+                            <span class="text-white text-2xl font-bold">3</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Travel Safely</h3>
+                    <p class="text-gray-600 mb-6">Enjoy your ride with live tracking, in-app chat, and emergency SOS button always accessible.</p>
+                    
+                    <!-- Trip tracking mockup -->
+                    <div class="bg-white rounded-xl p-4 shadow-lg max-w-sm mx-auto">
+                        <div class="bg-green-100 rounded-lg p-3 mb-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-semibold text-green-800">Trip in Progress</span>
+                                <span class="text-sm text-green-600">8 min left</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://pixabay.com/get/gd4ce7786ae7b97a7ab7ae0a75692237e6357252509589886c9dfabae762682f65d3513126e19ae3f0e36b63e55dcce8310dc6f55c51ae74809d4862110262ce4_1280.jpg" 
+                                 alt="Driver profile" 
+                                 class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-gray-900">Priya is driving</p>
+                                <p class="text-xs text-gray-600">Live location shared with contacts</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="bg-primary text-white py-2 rounded-lg text-xs font-semibold">
+                                <i class="fas fa-comment mr-1"></i>Chat
+                            </button>
+                            <button class="bg-emergency text-white py-2 rounded-lg text-xs font-semibold">
+                                <i class="fas fa-exclamation-triangle mr-1"></i>SOS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Driver Registration Section -->
+    <section id="drivers" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Become a SafeRide Driver</h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Join thousands of women earning flexible income while creating a safer transportation network for women.
+                    </p>
+                    
+                    <!-- Driver Benefits -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary w-8 h-8 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">Flexible working hours - drive when you want</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary w-8 h-8 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">Competitive earnings with weekly bonuses</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary w-8 h-8 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">Safety features and 24/7 support for drivers</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary w-8 h-8 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">Free driver training and safety workshops</span>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        Start Driver Application
+                    </button>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Driver Requirements</h3>
+                    
+                    <!-- Requirements List -->
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-id-card text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Identity Verification</h4>
+                                <p class="text-gray-600 text-sm">Valid Aadhar card, PAN card, and driving license</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-car text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Vehicle Documents</h4>
+                                <p class="text-gray-600 text-sm">Vehicle registration certificate and insurance</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-check text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Background Check</h4>
+                                <p class="text-gray-600 text-sm">Police verification and reference checks</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Safety Training</h4>
+                                <p class="text-gray-600 text-sm">Complete mandatory safety and customer service training</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Earnings Preview -->
+                    <div class="bg-white rounded-xl p-6 mt-8 border border-gray-200">
+                        <h4 class="font-semibold text-gray-900 mb-4">Potential Earnings</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-primary">₹15,000</p>
+                                <p class="text-sm text-gray-600">Part-time/month</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-secondary">₹35,000</p>
+                                <p class="text-sm text-gray-600">Full-time/month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Complete Ride-Sharing Ecosystem</h2>
+                <p class="text-xl text-gray-300">From passengers to drivers to admin management - everything you need</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Passenger App Features -->
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-8">
+                    <div class="bg-primary w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-user text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Passenger App</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Live map with female drivers only</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Multiple ride types (Bike/Auto/Car)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Real-time tracking & ETA</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>In-app chat & calling</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Emergency SOS with contacts</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Secure payments (UPI/Cards/Wallet)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Ride history & ratings</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Driver App Features -->
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-8">
+                    <div class="bg-secondary w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-car text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Driver App</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Document verification system</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Accept/reject ride requests</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>GPS navigation to pickup</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Trip control & management</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Earnings dashboard</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Rider communication</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Emergency SOS for drivers</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Admin Panel Features -->
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-8">
+                    <div class="bg-accent w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Admin Panel</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>User & driver management</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Document approval system</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Live trip monitoring</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Payment & transaction logs</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Complaint management</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Analytics & reports</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Pricing & promotions</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">What Our Users Say</h2>
+                <p class="text-xl text-gray-600">Real stories from women who trust SafeRide for their daily commute</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-accent">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "SafeRide has completely changed my travel experience. I feel so much safer knowing that I'm riding with verified female drivers. The SOS feature gives me peace of mind."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Happy female passenger photo -->
+                        <!-- A smiling young professional woman in casual business attire -->
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                             alt="Satisfied passenger" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold text-gray-900">Ananya Gupta</p>
+                            <p class="text-sm text-gray-600">Software Engineer, Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-accent">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "As a working mother, I love that I can track my teenage daughter's rides. The live location sharing and female drivers give me complete confidence."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Professional working mother photo -->
+                        <!-- A confident middle-aged professional woman with a warm smile -->
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                             alt="Working mother user" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold text-gray-900">Priya Patel</p>
+                            <p class="text-sm text-gray-600">Marketing Manager, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-accent">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Being a SafeRide driver has been amazing! I earn good income while helping create a safer community for women. The support from the team is excellent."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Female driver testimonial photo -->
+                        <!-- A cheerful female driver in front of her car -->
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                             alt="SafeRide driver" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold text-gray-900">Meera Singh</p>
+                            <p class="text-sm text-gray-600">SafeRide Driver, Delhi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-indigo-700 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">Ready to Experience Safe Rides?</h2>
+            <p class="text-xl mb-8 text-indigo-100">
+                Join thousands of women who trust SafeRide for their daily transportation needs
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center mb-8">
+                <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center space-x-2">
+                    <i class="fab fa-google-play"></i>
+                    <div class="text-left">
+                        <div class="text-xs">Get it on</div>
+                        <div class="text-sm font-bold">Google Play</div>
+                    </div>
+                </button>
+                
+                <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center space-x-2">
+                    <i class="fab fa-apple"></i>
+                    <div class="text-left">
+                        <div class="text-xs">Download on the</div>
+                        <div class="text-sm font-bold">App Store</div>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-center space-x-8 text-indigo-200">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-download"></i>
+                    <span>Free Download</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-check"></i>
+                    <span>100% Secure</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-star"></i>
+                    <span>4.9/5 Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-primary text-white rounded-xl p-2">
+                            <i class="fas fa-shield-alt text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">SafeRide</span>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        India's first women-only ride-sharing platform focused on safety, trust, and convenience.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- For Passengers -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">For Passengers</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white">How to Book</a></li>
+                        <li><a href="#" class="hover:text-white">Safety Features</a></li>
+                        <li><a href="#" class="hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white">Emergency Help</a></li>
+                        <li><a href="#" class="hover:text-white">Payment Options</a></li>
+                    </ul>
+                </div>
+                
+                <!-- For Drivers -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">For Drivers</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Become a Driver</a></li>
+                        <li><a href="#" class="hover:text-white">Requirements</a></li>
+                        <li><a href="#" class="hover:text-white">Earnings</a></li>
+                        <li><a href="#" class="hover:text-white">Training</a></li>
+                        <li><a href="#" class="hover:text-white">Driver Support</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Support</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Report Issue</a></li>
+                    </ul>
+                    
+                    <!-- Emergency Contact -->
+                    <div class="mt-8 bg-emergency/20 border border-emergency/30 rounded-lg p-4">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-phone text-emergency"></i>
+                            <span class="font-semibold">24/7 Emergency</span>
+                        </div>
+                        <p class="text-sm text-gray-300">Call: 1800-SAFERIDE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 SafeRide. All rights reserved. Making transportation safer for women across India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Simple interaction for demo purposes
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // SOS Button Alert (Demo)
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('SOS')) {
+                    button.addEventListener('click', function() {
+                        alert('Emergency Alert Activated!\n\n• Contacts notified\n• Location shared\n• Emergency services alerted\n\nHelp is on the way!');
+                    });
+                }
+            });
+            
+            // Basic form interactions for demo
+            document.querySelectorAll('button').forEach(button => {
+                if (!button.textContent.includes('SOS')) {
+                    button.addEventListener('click', function() {
+                        // Add loading state for demo
+                        const originalText = this.textContent;
+                        this.textContent = 'Loading...';
+                        this.disabled = true;
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.disabled = false;
+                        }, 1500);
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
