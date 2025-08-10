@@ -1,0 +1,69 @@
+Act as a senior React Native developer. I want to build a women-only ride-sharing user app, similar to Uber/Ola/Rapido, focused on women’s safety and convenience. Please use TypeScript, Redux Toolkit, React Navigation v6, Firebase, and Google Maps SDK. Only female drivers should appear in search and bookings.
+
+Required Screens & Features:
+Bootsplash/Splash Screen: Logo, brand colors, tagline (“Safe Rides for Women”), loading indicator.
+
+Onboarding/Walkthrough: 2–4 screens (welcome, key features, safety/SOS, ratings/reviews, “Get Started” button).
+
+Authentication: Mobile/email sign-up, OTP verification, password reset, optional biometric login.
+
+Profile Setup: Name, profile photo, phone/email, multiple emergency contacts, edit profile option.
+
+Permissions Request: Runtime prompts for location, notifications, camera (document upload) with clear rationale.
+
+Navigation: Bottom tab navigation for Home (Map & Book Ride), Ride History, Chat/Support, Profile/Settings.
+
+Booking Screen: Live Google Map, pickup/drop address fields, ride type selection (Bike/Auto/Car), fare estimate, “Book Now” button, list/map of nearby female drivers, live trip tracking after booking.
+
+Driver Visibility: Only show female drivers when searching or booking.
+
+Live Tracking: Real-time driver movement and ETA updates on map.
+
+Chat/Call: Secure in-app chat (+ masked call option) with assigned driver.
+
+Emergency (SOS) Button: Persistent button (alerts family, local police, shares live location).
+
+Driver Ratings & Reviews: Rate and comment after each ride, view driver details before booking.
+
+Ride History: Show all previous trips (details, report issue).
+
+Secure Payments: Pay via UPI, wallet, card, or cash; payment status, digital receipts.
+
+Settings & Info: Privacy Policy, Terms, Support Contact, app version.
+
+Accessibility: Large touch areas, color contrast, text scaling, screen reader support.
+
+Internationalization: Support for multi-language (i18n).
+
+Technical & UX Guidelines:
+Feature-based folder structure (/screens, /components, /services, /store, /assets).
+
+Use Redux Toolkit for clean state management, async thunks for side effects, and normalized data.
+
+Implement React Navigation v6 for intuitive flows; use deep linking where helpful.
+
+Integrate Firebase for authentication, database, real-time updates, push notifications.
+
+Use react-native-maps with Google Maps SDK for map/tracking screens.
+
+Implement secure payment gateway integration (Razorpay/Stripe recommended).
+
+Apply rigorous error boundaries, validation, network connectivity checks, loading states.
+
+Follow accessibility and performance best practices.
+
+Modularize code with clear comments and explain architectural choices.
+
+Suggest UX enhancements and security optimizations as you build.
+
+Workflow Instructions:
+Begin by scaffolding the project with the required folder structure and navigation.
+
+Implement the splash screen, onboarding sequence, and authentication flow first.
+
+Progress through each screen/feature in the order listed above.
+
+After each step, describe your architectural decisions and next implementation targets.
+
+Ensure frequent commits and concise documentation throughout.
+
